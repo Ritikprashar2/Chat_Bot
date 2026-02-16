@@ -1,0 +1,50 @@
+[
+    {
+        "session_id": "c7a8ff36-5935-4413-9b6e-0c183298a942",
+        "start_time": "2025-02-16 18:06:52.112715+05:30",
+        "end_time": "2025-02-16 18:08:04.107832+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "f1a6c33d-a38a-4136-b01a-044288a2944f",
+        "start_time": "2025-02-16 18:08:04.108830+05:30",
+        "end_time": "2025-02-16 18:12:22.230263+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "6f6aa62b-941f-4e77-a233-353cc87fd097",
+        "start_time": "2025-02-16 18:12:22.230263+05:30",
+        "end_time": "2025-03-22 11:40:29.920591+05:30",
+        "interactions": [],
+        "role": "user",
+        "user_info": {
+            "userName": "user",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "e52bec6b-1ed1-4059-99bc-5829fbe3dc98",
+        "start_time": "2025-03-22 11:40:29.920591+05:30",
+        "end_time": null,
+        "interactions": [],
+        "role": "merchant",
+        "user_info": {
+            "userName": "user",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    }
+]

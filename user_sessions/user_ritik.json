@@ -1,0 +1,26 @@
+[
+    {
+        "session_id": "27651cea-f355-433a-8e68-d914d0784148",
+        "start_time": "2025-02-16 17:49:50.360089+05:30",
+        "end_time": "2025-02-16 17:59:31.897121+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "ritik",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "0658eb12-a477-44e7-8978-85845e0bcac3",
+        "start_time": "2025-02-16 17:59:31.899129+05:30",
+        "end_time": null,
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "ritik",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    }
+]

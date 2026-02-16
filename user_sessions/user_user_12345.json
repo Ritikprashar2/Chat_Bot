@@ -1,0 +1,158 @@
+[
+    {
+        "session_id": "a5c41a26-4105-4d69-81ae-38fe5610818e",
+        "start_time": "2025-02-16 17:48:15.987128+05:30",
+        "end_time": "2025-02-23 16:04:02.534032+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "2c206117-ca16-4708-8957-b8d507e316ee",
+        "start_time": "2025-02-23 16:04:02.535032+05:30",
+        "end_time": "2025-02-23 16:05:07.634882+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "6989825a-c370-4abd-b2cb-aca52740dbd0",
+        "start_time": "2025-02-23 16:05:07.635881+05:30",
+        "end_time": "2025-02-23 16:05:52.228900+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "841f26ad-85e6-4421-affc-575e60fdca5d",
+        "start_time": "2025-02-23 16:05:52.231909+05:30",
+        "end_time": "2025-02-23 23:11:34.011191+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "ce329801-23f3-46a3-8345-5d00367b80c6",
+        "start_time": "2025-02-23 23:11:34.011191+05:30",
+        "end_time": "2025-02-23 23:13:16.135362+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "ed7df8b6-6553-4c14-b561-6d0302114d34",
+        "start_time": "2025-09-05 01:11:31.848719+05:30",
+        "end_time": "2025-09-05 01:47:51.763425+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "dab92e4f-7888-498c-8794-477edbcc9943",
+        "start_time": "2025-09-05 01:47:51.764091+05:30",
+        "end_time": "2025-09-05 11:30:13.853861+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "05397063-d952-4932-a335-ed3ee6fe31e8",
+        "start_time": "2025-09-05 11:30:13.854365+05:30",
+        "end_time": "2025-09-05 12:27:10.466532+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "21bdada2-dce3-444d-be6f-5d380eb59936",
+        "start_time": "2025-09-05 12:27:10.466532+05:30",
+        "end_time": "2025-09-05 12:30:26.906645+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "bfd92416-e044-4ba3-8c21-0e54bed5d246",
+        "start_time": "2025-09-05 12:30:26.907213+05:30",
+        "end_time": "2025-09-05 12:36:30.536459+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "f0675be5-15e2-419f-a433-8403887bd8e6",
+        "start_time": "2025-09-05 12:36:30.537047+05:30",
+        "end_time": "2025-10-12 14:40:48.654313+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "6ff23b7f-0953-4078-99e0-9937e0983679",
+        "start_time": "2025-10-12 14:40:48.654313+05:30",
+        "end_time": "2026-02-16 18:29:23.094412+05:30",
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    },
+    {
+        "session_id": "f8a30238-7ff4-422b-95de-43ac4646184d",
+        "start_time": "2026-02-16 18:29:23.094412+05:30",
+        "end_time": null,
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_12345",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    }
+]

@@ -1,0 +1,14 @@
+[
+    {
+        "session_id": "805cf2e6-a50e-4e98-aa14-14b985649726",
+        "start_time": "2025-02-23 22:46:01.730166+05:30",
+        "end_time": null,
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "Riitik",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    }
+]

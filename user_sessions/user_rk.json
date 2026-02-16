@@ -1,0 +1,14 @@
+[
+    {
+        "session_id": "233364f4-129b-4588-8578-f89eebe21d4e",
+        "start_time": "2025-02-23 18:48:50.625894+05:30",
+        "end_time": null,
+        "interactions": [],
+        "role": "merchant",
+        "user_info": {
+            "userName": "rk",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    }
+]
