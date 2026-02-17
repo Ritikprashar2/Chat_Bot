@@ -434,7 +434,7 @@ class SentimentAnalyzer:
 
 class OllamaLLM(LLM):
     model_name: str = Field(default="llama3")
-    base_url: str = Field(default="http://localhost:11434")
+    base_url: str = Field(default="http://127.0.0.1:11434/api/generate")
     max_tokens: int = Field(default=150)
     temperature: float = Field(default=0.7)
 
@@ -1252,7 +1252,8 @@ async def chat_stream(
                 else:
                     # Fallback to LLM, streamed
                     logger.info("No matches found. Falling back to Ollama.")
-                    yield f"data:[AI]\n\n"
+                    # yield f"data:[AI]\n\n"
+                    ai_mode_announced = False
                     async with httpx.AsyncClient() as client:
                         payload = {
                             "model": ollama_llm.model_name,
@@ -1270,92 +1271,109 @@ async def chat_stream(
                                 headers=headers,
                                 timeout=60.0
                             ) as response:
-                            
                                 if response.status_code != 200:
-                                    logger.error(f"Ollama API Error {response.status_code}: {response.text}")
-                                    yield "data:[ERROR]: Failed to generate response.\n\n"
-                                    return
-                    
-                                buffer = ''
-                                sentence_end_regex = re.compile(r'([.!?]\s)')
-                                ollama_response_completed = False
-                                answer_chunks = []
+                                    error_body = (await response.aread()).decode("utf-8", errors="replace")
+                                    logger.error(f"Ollama API Error {response.status_code}: {error_body}")
+                                    answer_text = (
+                                        "I'm unable to reach the AI service right now. "
+                                        "Please try again shortly or ask a more specific FAQ question."
+                                    )
+                                    async for wchunk in stream_text_in_word_chunks(request, answer_text, content_streamed):
+                                        yield wchunk
+                                else:
+                                    buffer = ''
+                                    sentence_end_regex = re.compile(r'([.!?]\s)')
+                                    ollama_response_completed = False
+                                    answer_chunks = []
 
-                                async for line in response.aiter_lines():
-                                    
-                                    if await request.is_disconnected():
-                                        logger.debug("Client disconnected during streaming.")
-                                        return
-                                    if not line:
-                                        continue
-                                    #if chunk:
-                                        #for line in chunk.splitlines():
-                                    if line:
-                                                try:
-                                                    line_data = json.loads(line)
-                                                    text = line_data.get('response', '')
-                                                    done = line_data.get('done', False)
+                                    async for line in response.aiter_lines():
+                                        if await request.is_disconnected():
+                                            logger.debug("Client disconnected during streaming.")
+                                            return
+                                        if not line:
+                                            continue
 
-                                                    if text:
-                                                        buffer += text
-                                                        answer_chunks.append(text)
+                                        try:
+                                            line_data = json.loads(line)
+                                            if line_data.get("error"):
+                                                logger.error(f"Ollama stream error: {line_data['error']}")
+                                                answer_text = (
+                                                    "The AI service returned an internal error while streaming. "
+                                                    "Please try again in a moment."
+                                                )
+                                                async for wchunk in stream_text_in_word_chunks(request, answer_text, content_streamed):
+                                                    yield wchunk
+                                                break
 
-                                                        sentences = []
-                                                        while True:
-                                                            match = sentence_end_regex.search(buffer)
-                                                            if match:
-                                                                end_idx = match.end()
-                                                                sentence = buffer[:end_idx]
-                                                                buffer = buffer[end_idx:]
-                                                                sentences.append(sentence)
-                                                            else:
-                                                                break
+                                            text = line_data.get('response', '')
+                                            done = line_data.get('done', False)
 
-                                                        for sentence in sentences:
-                                                            sentence_parts = sentence.split('\n')
-                                                            for part in sentence_parts:
-                                                                if part.strip() == '':
-                                                                    yield f"data:[NEWLINE]\n\n"
-                                                                    await asyncio.sleep(0.3)
-                                                                else:
-                                                                    async for wchunk in stream_text_in_word_chunks(
-                                                                        request,
-                                                                        part,
-                                                                        content_streamed
-                                                                    ):
-                                                                        yield wchunk
+                                            if text:
+                                                if not ai_mode_announced:
+                                                    yield f"data:[AI]\n\n"
+                                                    ai_mode_announced = True
+                                                buffer += text
+                                                answer_chunks.append(text)
 
-                                                        if len(buffer) > 1000:
-                                                            buffer = buffer[-500:]
-
-                                                    if done:
-                                                        if buffer.strip():
-                                                            sentence_parts = buffer.strip().split('\n')
-                                                            for part in sentence_parts:
-                                                                if part.strip() == '':
-                                                                    yield f"data:[NEWLINE]\n\n"
-                                                                    await asyncio.sleep(0.3)
-                                                                else:
-                                                                    async for wchunk in stream_text_in_word_chunks(
-                                                                        request,
-                                                                        part,
-                                                                        content_streamed
-                                                                    ):
-                                                                        yield wchunk
-                                                        buffer = ''
-                                                        ollama_response_completed = True
+                                                sentences = []
+                                                while True:
+                                                    match = sentence_end_regex.search(buffer)
+                                                    if match:
+                                                        end_idx = match.end()
+                                                        sentence = buffer[:end_idx]
+                                                        buffer = buffer[end_idx:]
+                                                        sentences.append(sentence)
+                                                    else:
                                                         break
-                                                except json.JSONDecodeError:
-                                                    pass
+                                                for sentence in sentences:
+                                                    sentence_parts = sentence.split('\n')
+                                                    for part in sentence_parts:
+                                                        if part.strip() == '':
+                                                            yield f"data:[NEWLINE]\n\n"
+                                                            await asyncio.sleep(0.3)
+                                                        else:
+                                                            async for wchunk in stream_text_in_word_chunks(
+                                                                request,
+                                                                part,
+                                                                content_streamed
+                                                            ):
+                                                                yield wchunk
 
-                                answer_text = ''.join(answer_chunks).strip()
-                                if not ollama_response_completed and not content_streamed['value']:
-                                    content_streamed['value'] = True
+                                                if len(buffer) > 1000:
+                                                    buffer = buffer[-500:]
+
+                                            if done:
+                                                if buffer.strip():
+                                                    sentence_parts = buffer.strip().split('\n')
+                                                    for part in sentence_parts:
+                                                        if part.strip() == '':
+                                                            yield f"data:[NEWLINE]\n\n"
+                                                            await asyncio.sleep(0.3)
+                                                        else:
+                                                            async for wchunk in stream_text_in_word_chunks(
+                                                                request,
+                                                                part,
+                                                                content_streamed
+                                                            ):
+                                                                yield wchunk
+                                                buffer = ''
+                                                ollama_response_completed = True
+                                                break
+                                        except json.JSONDecodeError:
+                                            pass
+
+                                    answer_text = ''.join(answer_chunks).strip()
+                                    if not ollama_response_completed and not content_streamed['value']:
+                                        content_streamed['value'] = True
 
                         except httpx.RequestError as e:
                             logger.error(f"HTTPX RequestError: {e}")
-                            yield "data:[ERROR]: An error occurred while generating the response.\n\n"
-                            return
+                            answer_text = (
+                                "I'm unable to connect to the AI service right now. "
+                                "Please make sure Ollama is running on localhost:11434 and try again."
+                            )
+                            async for wchunk in stream_text_in_word_chunks(request, answer_text, content_streamed):
+                                yield wchunk
 
                 # ----- RELATED QUESTIONS -----
                 if matches:

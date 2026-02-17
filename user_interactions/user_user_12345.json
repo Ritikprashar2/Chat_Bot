@@ -1,0 +1,50 @@
+[
+    {
+        "timestamp": "2026-02-16T22:05:35.273213+05:30",
+        "session_id": "1147ce81-f3ca-4338-95cb-5e66461fdaec",
+        "question": "hi",
+        "answer": "I'm unable to connect to the AI service right now. Please make sure Ollama is running on localhost:11434 and try again.",
+        "user_type": "nousertype",
+        "user_name": null
+    },
+    {
+        "timestamp": "2026-02-16T23:09:08.318149+05:30",
+        "session_id": "d89cdde6-044c-41a8-b664-3cc3d68cf16a",
+        "question": "hi",
+        "answer": "I'm unable to reach the AI service right now. Please try again shortly or ask a more specific FAQ question.",
+        "user_type": "nousertype",
+        "user_name": null
+    },
+    {
+        "timestamp": "2026-02-16T23:13:36.452786+05:30",
+        "session_id": "d89cdde6-044c-41a8-b664-3cc3d68cf16a",
+        "question": "hi",
+        "answer": "I'm unable to reach the AI service right now. Please try again shortly or ask a more specific FAQ question.",
+        "user_type": "nousertype",
+        "user_name": null
+    },
+    {
+        "timestamp": "2026-02-16T23:17:42.349853+05:30",
+        "session_id": "d89cdde6-044c-41a8-b664-3cc3d68cf16a",
+        "question": "hi",
+        "answer": "I'm unable to reach the AI service right now. Please try again shortly or ask a more specific FAQ question.",
+        "user_type": "nousertype",
+        "user_name": null
+    },
+    {
+        "timestamp": "2026-02-16T23:19:07.818313+05:30",
+        "session_id": "f857de0b-533d-4b77-9cf6-205f1a3d6a9d",
+        "question": "hi",
+        "answer": "I'm unable to reach the AI service right now. Please try again shortly or ask a more specific FAQ question.",
+        "user_type": "nousertype",
+        "user_name": null
+    },
+    {
+        "timestamp": "2026-02-16T23:19:49.324444+05:30",
+        "session_id": "f857de0b-533d-4b77-9cf6-205f1a3d6a9d",
+        "question": "hi",
+        "answer": "I'm unable to reach the AI service right now. Please try again shortly or ask a more specific FAQ question.",
+        "user_type": "nousertype",
+        "user_name": null
+    }
+]

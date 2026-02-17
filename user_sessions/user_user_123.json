@@ -1,0 +1,14 @@
+[
+    {
+        "session_id": "eaf0f4a9-e431-4c9e-a28f-0fd6cfe28983",
+        "start_time": "2026-02-16 21:25:50.500989+05:30",
+        "end_time": null,
+        "interactions": [],
+        "role": "admin",
+        "user_info": {
+            "userName": "user_123",
+            "userType": "nousertype",
+            "userTypeID": 0
+        }
+    }
+]
